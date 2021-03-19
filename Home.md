@@ -1,1 +1,12 @@
 This wiki documents the codebase and provides a step-by-step tutorial on how to benchmark it.
+
+* Codebase
+    * Overview
+    * Consensus
+    * Mempool 
+    * Node  
+* Benchmarks
+    * Install
+    * Local Benchmarks
+    * [AWS Benchmarks](https://github.com/asonnino/hotstuff/wiki/Benchmarks)
+    * Interpreting the Results
