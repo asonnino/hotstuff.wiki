@@ -8,5 +8,5 @@ This wiki documents the codebase and provides a step-by-step tutorial on how to 
 * Benchmarks
     * Install
     * Local Benchmarks
-    * [AWS Benchmarks](https://github.com/asonnino/hotstuff/wiki/Benchmarks)
+    * [AWS Benchmarks](https://github.com/asonnino/hotstuff/wiki/AWS-Benchmarks)
     * Interpreting the Results
