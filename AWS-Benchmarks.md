@@ -1,4 +1,3 @@
-## Benchmarks on Amazon Web Services (AWS)
 This repo integrates various python scripts to deploy and benchmark the codebase on [Amazon Web Services (AWS)](https://aws.amazon.com). They are particularly useful to run benchmarks in the WAN, across multiple data centers.
 
 ### Step 1. Setup AWS your credentials
