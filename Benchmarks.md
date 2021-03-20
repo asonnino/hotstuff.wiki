@@ -1,7 +1,7 @@
 ## Benchmarks on Amazon Web Services (AWS)
 This repo integrates various python scripts to deploy and benchmark the codebase on [Amazon Web Services (AWS)](https://aws.amazon.com). They are particularly useful to run benchmarks in the WAN, across multiple data centers.
 
-### Step 1. Setup AWS credentials
+### Step 1. Setup AWS your credentials
 Setup your AWS credentials to enable programmatic access to AWS from your local machine. These credentials will authorize your machine to create, delete, and edit instances on your AWS account programmatically. First of all, find your [access key id and secret access key](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-quickstart.html#cli-configure-quickstart-creds). Then, create a file `~/.aws/credentials` with the following content:
 ```
 [default]
@@ -133,6 +133,7 @@ $ fab remote
 ```
 This command first updates all machines with the latest commit on the GitHub repo and branch specified in your file [settings.json](https://github.com/asonnino/hotstuff/blob/main/benchmark/settings.json) (step 3). It then uploads the configuration files to each machine, runs the benchmark, and downloads the logs. It then parses the logs and prints the results into a folder called `results` (which is automatically created if it doesn't already exists). You can run `fab remote` multiple times without fearing to override previous results, the command will either append new results to a file containing existing ones or print them in separate files. If anything goes wrong during a benchmark, you can always stop it by running `fab kill`.
  
+### Step 6. Plot the results
 Once you have enough results, you can aggregate and plot them with:
 ```
 $ fab plot
