@@ -1,7 +1,7 @@
 This repo integrates various python scripts to deploy and benchmark the codebase on [Amazon Web Services (AWS)](https://aws.amazon.com). They are particularly useful to run benchmarks in the WAN, across multiple data centers.
 
 ### Step 1. Set up your AWS credentials
-Setup your AWS credentials to enable programmatic access to AWS from your local machine. These credentials will authorize your machine to create, delete, and edit instances on your AWS account programmatically. First of all, find your [access key id and secret access key](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-quickstart.html#cli-configure-quickstart-creds). Then, create a file `~/.aws/credentials` with the following content:
+Set up your AWS credentials to enable programmatic access to your account from your local machine. These credentials will authorize your machine to create, delete, and edit instances on your AWS account programmatically. First of all, [find your 'access key id' and 'secret access key'](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-quickstart.html#cli-configure-quickstart-creds). Then, create a file `~/.aws/credentials` with the following content:
 ```
 [default]
 aws_access_key_id = YOUR_ACCESS_KEY_ID
@@ -10,7 +10,7 @@ aws_secret_access_key = YOUR_SECRET_ACCESS_KEY
 Do not specify any AWS region in that file as the python scripts will allow you to handle multiple regions programmatically.
 
 ### Step 2. Add your SSH public key to your AWS account
-You must now [add your SSH public key to your AWS account](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html). This operation is manual (AWS exposes little API to manipulate key pairs) and needs to be repeated for each AWS region that you plan to use. Upon importing your key, AWS requires you to specify a name for your key; ensure you set the same name on all AWS regions. This SSH key will be used by the python scripts to execute commands and upload/download files to your AWS instances.
+You must now [add your SSH public key to your AWS account](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html). This operation is manual (AWS exposes little APIs to manipulate keys) and needs to be repeated for each AWS region that you plan to use. Upon importing your key, AWS requires you to choose a 'name' for your key; ensure you set the same name on all AWS regions. This SSH key will be used by the python scripts to execute commands and upload/download files to your AWS instances.
 If you don't have an SSH key, you can create one using [ssh-keygen](https://www.ssh.com/ssh/keygen/):
 ```
 $ ssh-keygen -f ~/.ssh/aws
@@ -77,7 +77,7 @@ The the last block (`instances`) specifies the [AWS instance type](https://aws.a
     "regions": ["us-east-1", "eu-north-1", "ap-southeast-2", "us-west-1", "ap-northeast-1"]
 }
 ```
-The instance type selects the hardware on which to deploy the testbed. For example, `m5d.8xlarge` instance come with 32 vCPUs (16 physical cores), 128 GB of RAM, and guarantee 10 Gbps of bandwidth. The python scripts will configure each instance with 300 GB of SSD hard drive. The `regions` field specifies the data centers to use in the specified order. For instance, if you deploy a testbed of 4 nodes, the first node will be deployed in in N.Virginia (`us-east-1`), the second in Stockholm (`eu-north-1`), the third in Sydney (`ap-southeast-2`), and the last in California (`us-west-1`); there will be no nodes in Tokyo (`ap-northeast-1`). If you require more nodes than data centers, the python scripts will distribute the nodes as equally as possible amongst the data centers. All machines run a fresh install of Ubuntu Server 20.04.
+The instance type selects the hardware on which to deploy the testbed. For example, `m5d.8xlarge` instances come with 32 vCPUs (16 physical cores), 128 GB of RAM, and guarantee 10 Gbps of bandwidth. The python scripts will configure each instance with 300 GB of SSD hard drive. The `regions` field specifies the data centers to use in the specified order. For instance, if you deploy a testbed of 4 nodes, the first node will be deployed in in N.Virginia (`us-east-1`), the second in Stockholm (`eu-north-1`), the third in Sydney (`ap-southeast-2`), and the last in California (`us-west-1`); there will be no nodes in Tokyo (`ap-northeast-1`). If you require more nodes than data centers, the python scripts will distribute the nodes as equally as possible amongst the data centers. All machines run a fresh install of Ubuntu Server 20.04.
 
 ### Step 4. Create a testbed
 The AWS instances are orchestrated with [Fabric](http://www.fabfile.org) from the file [fabfile.py](https://github.com/asonnino/hotstuff/blob/main/benchmark/fabfile.py) (located in [hotstuff/benchmarks](https://github.com/asonnino/hotstuff/tree/main/benchmark)); you can list all possible commands as follows:
@@ -91,7 +91,7 @@ The command `fab create` boots AWS instances; open [fabfile.py](https://github.c
 def create(ctx, nodes=2):
     ...
 ```
-The `nodes` parameters determines how many instances to create in *each* AWS region. That is, if you specified 5 AWS regions as in the example of step 3, setting `nodes=2` will creates a total of 10 machines:
+The parameter `nodes` determines how many instances to create in *each* AWS region. That is, if you specified 5 AWS regions as in the example of step 3, setting `nodes=2` will creates a total of 10 machines:
 ```
 $ fab create
 
