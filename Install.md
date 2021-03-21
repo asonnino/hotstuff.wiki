@@ -4,7 +4,7 @@ $ git clone https://github.com/asonnino/hotstuff.git
 $ cd hotstuff
 $ cargo build
 ```
-To test your installation, you can run the unit tests running `cargo test` and quickly deploy a testbed on your local machine:
+To test your installation, you can run the unit tests with `cargo test` and quickly deploy a testbed on your local machine:
 ```
 $ cargo run --bin node -- -vvv deploy --nodes 4
 ```
