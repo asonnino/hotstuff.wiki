@@ -1,3 +1,4 @@
+* [[Home]]
 * [[Codebase]]
     * Overview
     * Consensus
