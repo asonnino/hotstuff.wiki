@@ -73,5 +73,6 @@ This command first recompiles your code in `release` mode (and with the `benchma
  End-to-end latency: 4 ms
 -----------------------------------------
 ```
+The 'Consensus TPS' and 'Consensus latency' respectively report the average throughput and latency that the consensus core. The consensus latency thus refers to the time elapsed between the block's creation and commit. In contrast, 'End-to-end TPS' and 'End-to-end latency' report the performance of the whole system, starting from when the client submits the transaction. The end-to-end latency is often called 'client-perceived latency'. To accurately measure this value without degrading performance, the client periodically submits 'sample' transactions that are tracked across all the modules until it gets committed into a block; the benchmark scripts use sample transactions to estimate the end-to-end latency.
 
 The [next section](https://github.com/asonnino/hotstuff/wiki/AWS-Benchmarks) provides a step-by-step tutorial to run benchmarks on [Amazon Web Services (AWS)](https://aws.amazon.com).
