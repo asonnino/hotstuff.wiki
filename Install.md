@@ -4,8 +4,19 @@ $ git clone https://github.com/asonnino/hotstuff.git
 $ cd hotstuff
 $ cargo build
 ```
+
+### Test your Installation
 To test your installation, you can run the unit tests with `cargo test` and quickly deploy a testbed on your local machine:
 ```
 $ cargo run --bin node -- -vvv deploy --nodes 4
 ```
 This commands deploys a testbed of 4 nodes but no clients, so the nodes run creating empty blocks. You can stop them pressing `ctr + C` (be ready, they run very fast and print many logs to stdout).
+
+
+### Install the dependencies to run benchmarks
+HotStuff is written in Rust, but all benchmarking scripts are written in Python and run with [Fabric](http://www.fabfile.org/). You can install the python dependencies using the `requirements.txt` file from the [hotstuff/benchmark](https://github.com/asonnino/hotstuff/tree/main/benchmark) folder:
+```
+$ cd hotstuff/benchmark
+$ pip install -r requirements.txt
+```
+You also need to [install tmux](https://linuxize.com/post/getting-started-with-tmux/#installing-tmux), which is used to run all nodes and clients in the background.
