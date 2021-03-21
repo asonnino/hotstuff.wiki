@@ -5,7 +5,7 @@ $ cd hotstuff
 $ cargo build
 ```
 
-### Test your Installation
+### Test your installation
 To test your installation, you can run the unit tests with `cargo test` and quickly deploy a testbed on your local machine:
 ```
 $ cargo run --bin node -- -vvv deploy --nodes 4
