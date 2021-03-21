@@ -18,7 +18,7 @@ $ ssh-keygen -f ~/.ssh/aws
 
 ### Step 3. Configure the testbed
 The file [settings.json](https://github.com/asonnino/hotstuff/blob/main/benchmark/settings.json) (located in [hotstuff/benchmarks](https://github.com/asonnino/hotstuff/tree/main/benchmark)) contains all the configuration parameters of the testbed to deploy. Its content looks as follows:
-```
+```json
 {
     "key": {
         "name": "aws",
@@ -41,7 +41,7 @@ The file [settings.json](https://github.com/asonnino/hotstuff/blob/main/benchmar
 }
 ```
 The first block (`key`) contains information regarding your SSH key:
-```
+```json
 "key": {
     "name": "aws",
     "path": "/absolute/key/path"
@@ -51,7 +51,7 @@ Enter the name of your SSH key; this is the name you specified in the AWS web co
 
 
 The second block (`ports`) specifies the TCP ports to use:
-```
+```json
 "ports": {
     "consensus": 8000,
     "mempool": 7000,
@@ -61,7 +61,7 @@ The second block (`ports`) specifies the TCP ports to use:
 HotStuff requires 3 ports; the first is used for consensus messages, the second for mempool messages, and the last to receive client transactions. Note that these ports will be open to the WAN on all your AWS instances. 
 
 The third block (`repo`) contains the information regarding the repository's name, the URL of the repo, and the branch containing the code to deploy: 
-```
+```json
 "repo": {
     "name": "hotstuff",
     "url": "https://github.com/asonnino/hotstuff.git",
@@ -71,7 +71,7 @@ The third block (`repo`) contains the information regarding the repository's nam
 Remember to update the `url` field to the name of your repo. Modifying the branch name is particularly useful when testing new functionalities without having to checkout the code locally. 
 
 The the last block (`instances`) specifies the [AWS instance type](https://aws.amazon.com/ec2/instance-types) and the [AWS regions](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-available-regions) to use:
-```
+```json
 "instances": {
     "type": "m5d.8xlarge",
     "regions": ["us-east-1", "eu-north-1", "ap-southeast-2", "us-west-1", "ap-northeast-1"]
@@ -86,7 +86,7 @@ $ cd hotstuff/benchmark
 $ fab --list
 ```
 The command `fab create` boots AWS instances; open [fabfile.py](https://github.com/asonnino/hotstuff/blob/main/benchmark/fabfile.py) and locate the `create` task:
-```
+```python
 @task
 def create(ctx, nodes=2):
     ...
@@ -111,13 +111,13 @@ The commands `fab stop` and `fab start` respectively stop and start the testbed 
 
 ### Step 5. Run a benchmark
 After setting up the testbed, running a benchmark on AWS is similar to running it locally. Locate the task `remote` in [fabfile.py](https://github.com/asonnino/hotstuff/blob/main/benchmark/fabfile.py):
-```
+```python
 @task
 def remote(ctx):
     ...
 ```
 The benchmark parameters are similar to local benchmarks but allow to specify the number of nodes and the input rate as arrays to automate multiple benchmarks with a single command; the parameter `runs` specifies the number of times to repeat each benchmark (to later compute the average and stdev of the results):
-```
+```python
 bench_params = {
     'nodes': [10, 20, 30],
     'rate': [20_000, 30_000, 40_000],
