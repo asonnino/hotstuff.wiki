@@ -2,13 +2,13 @@ When running benchmarks, the codebase is automatically compiled with the feature
 
 ### Parametrize the benchmark
 After cloning the repo and [installing all dependencies](https://github.com/asonnino/hotstuff/wiki/Install), you can use [Fabric](http://www.fabfile.org/) to run benchmarks on your local machine.  Locate the task called `local` in the file [fabfile.py](https://github.com/asonnino/hotstuff/blob/main/benchmark/fabfile.py):
-```
+```python
 @task
 def local(ctx):
     ...
 ```
 The task specifies two types of parameters, the *benchmark parameters* and the *nodes parameters*. The benchmark parameters look as follows:
-```
+```python
 bench_params = {
     'nodes': 4,
     'rate': 1_000,
@@ -19,7 +19,7 @@ bench_params = {
 They specify the number of nodes to deploy (`nodes`), the input rate (tx/s) at which the clients submits transactions to the system (`rate`), the size of each transaction in bytes (`tx_size`), and the duration of the benchmark in seconds (`duration`). The benchmarking script will deploy as many clients as nodes and divide the input rate equally amongst each client. For instance, if you configure the testbed with 4 nodes and an input rate of 1,000 tx/s (as in the example above), the scripts will deploy 4 clients each submitting transactions to one node at a rate of 250 tx/s.
 
 The nodes parameters contain the configuration of the consensus and the mempool:
-```
+```python
 node_params = {
     'consensus': {
         'timeout_delay': 1_000,
