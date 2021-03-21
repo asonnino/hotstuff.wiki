@@ -126,6 +126,7 @@ bench_params = {
     'runs': 2,
 }
 ```
+Similarly to local benchmarks, the benchmarking will deploy as many clients as nodes and divide the input rate equally amongst each client. Each client shares an AWS instance with a node, and only submit transactions to the node with whom they share the machine.
 Once you specified both `bench_params` and `node_params` as desired, run:
 ```
 $ fab remote
