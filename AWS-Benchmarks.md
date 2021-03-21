@@ -116,7 +116,7 @@ After setting up the testbed, running a benchmark on AWS is similar to running i
 def remote(ctx):
     ...
 ```
-The benchmark parameters are similar to local benchmarks but allow to specify the number of nodes and the input rate as arrays to automate multiple benchmarks with a single command; the parameter `runs` specifies the number of times to repeat each benchmark (to later compute the average and stdev of the results):
+The benchmark parameters are similar to [local benchmarks](https://github.com/asonnino/hotstuff/wiki/Local-Benchmarks) but allow to specify the number of nodes and the input rate as arrays to automate multiple benchmarks with a single command; the parameter `runs` specifies the number of times to repeat each benchmark (to later compute the average and stdev of the results):
 ```python
 bench_params = {
     'nodes': [10, 20, 30],
