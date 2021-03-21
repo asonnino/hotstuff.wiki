@@ -1,14 +1,13 @@
-After cloning the repo and [installing all dependencies](https://github.com/asonnino/hotstuff/wiki/Install), you can use [Fabric](http://www.fabfile.org/) to run benchmarks on your local machine. 
+When running benchmarks, the codebase is automatically compiled with the feature flag `benchmark`. This enables the node to print some special log lines that are then read by the python scripts and used to compute performance. Those special log lines are clearly indicated with comments in the code, but make sure to not modify or delete them (otherwise the benchmark scripts will fail to interpret the logs).
 
 ### Parametrize the benchmark
-Locate the task called 'local' in the file [fabfile.py](https://github.com/asonnino/hotstuff/blob/main/benchmark/fabfile.py):
+After cloning the repo and [installing all dependencies](https://github.com/asonnino/hotstuff/wiki/Install), you can use [Fabric](http://www.fabfile.org/) to run benchmarks on your local machine.  Locate the task called `local` in the file [fabfile.py](https://github.com/asonnino/hotstuff/blob/main/benchmark/fabfile.py):
 ```
 @task
 def local(ctx):
     ...
 ```
-The task specifies two types of parameters, the *benchmark parameters* and the *nodes parameters*.
-
+The task specifies two types of parameters, the *benchmark parameters* and the *nodes parameters*. The benchmark parameters look as follows:
 ```
 bench_params = {
     'nodes': 4,
@@ -17,7 +16,9 @@ bench_params = {
     'duration': 20,
 }
 ```
+They specify the number of nodes to deploy (`nodes`), the input rate (tx/s) at which the clients submits transactions to the system (`rate`), the size of each transaction in bytes (`tx_size`), and the duration of the benchmark in seconds (`duration`). The benchmarking script will deploy as many clients as nodes and divide the input rate equally amongst each client. For instance, if you configure the testbed with 4 nodes and an input rate of 1,000 tx/s (as in the example above), the scripts will deploy 4 clients each submitting transactions to one node at a rate of 250 tx/s.
 
+The nodes parameters contain the configuration of the consensus and the mempool. They look as follows:
 ```
 node_params = {
     'consensus': {
@@ -34,13 +35,14 @@ node_params = {
     }
 }
 ```
+The parameter `timeout_delay` of consensus specifies the maximum amount of time (in ms) that nodes wait for a leader proposal. The
 
 ### Run the benchmark
-Once you specified both bench_params and node_params as desired, run:
+Once you specified both `bench_params` and `node_params` as desired, run:
 ```
 $ fab local
 ```
-This command first recompiles your code in `release` mode (which may take a long time the first time you run it), it then generates the configuration files and keys for each node, and runs the benchmarks with the specified parameters. It finally parses the logs and displays a summary of the execution similarly to the one below.
+This command first recompiles your code in `release` mode (and with the `benchmark` feature flag activated), thus ensuring you always benchmark the latest version of your code. This may take a long time the first time you run it. It then generates the configuration files and keys for each node, and runs the benchmarks with the specified parameters. It finally parses the logs and displays a summary of the execution similarly to the one below. All the configuration and key files are hidden JSON files; i.e., their name starts with a dot (`.`), such as `.committee.json`.
 ```
 -----------------------------------------
  SUMMARY:
