@@ -18,7 +18,7 @@ bench_params = {
 ```
 They specify the number of nodes to deploy (`nodes`), the input rate (tx/s) at which the clients submits transactions to the system (`rate`), the size of each transaction in bytes (`tx_size`), and the duration of the benchmark in seconds (`duration`). The benchmarking script will deploy as many clients as nodes and divide the input rate equally amongst each client. For instance, if you configure the testbed with 4 nodes and an input rate of 1,000 tx/s (as in the example above), the scripts will deploy 4 clients each submitting transactions to one node at a rate of 250 tx/s.
 
-The nodes parameters contain the configuration of the consensus and the mempool. They look as follows:
+The nodes parameters contain the configuration of the consensus and the mempool:
 ```
 node_params = {
     'consensus': {
@@ -35,7 +35,12 @@ node_params = {
     }
 }
 ```
-The parameter `timeout_delay` of consensus specifies the maximum amount of time (in ms) that nodes wait for a leader proposal. The
+They are defined as follows:
+* `timeout_delay` (consensus): Nodes trigger a view-change when this timeout (in milliseconds) is reached.
+* `queue_capacity` (mempool): Set the maximum number of payloads that the mempool keeps in memory. When this capacity is exceeded, the mempool start dropping incoming clients' transactions.
+* `sync_retry_delay` (consensus and mempool): Nodes re-broadcast sync requests when this timeout (in milliseconds) is reached.
+* `max_payload_size` (consensus and mempool): Set the maximum size of the payload (in bytes).
+* `min_block_delay` (consensus and mempool): Minimum delay between block creation (in milliseconds).
 
 ### Run the benchmark
 Once you specified both `bench_params` and `node_params` as desired, run:
