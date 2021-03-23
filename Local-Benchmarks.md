@@ -16,7 +16,7 @@ bench_params = {
     'duration': 20,
 }
 ```
-They specify the number of nodes to deploy (`nodes`), the input rate (tx/s) at which the clients submits transactions to the system (`rate`), the size of each transaction in bytes (`tx_size`), and the duration of the benchmark in seconds (`duration`). The benchmarking script will deploy as many clients as nodes and divide the input rate equally amongst each client. For instance, if you configure the testbed with 4 nodes and an input rate of 1,000 tx/s (as in the example above), the scripts will deploy 4 clients each submitting transactions to one node at a rate of 250 tx/s.
+They specify the number of nodes to deploy (`nodes`), the input rate (tx/s) at which the clients submits transactions to the system (`rate`), the size of each transaction in bytes (`tx_size`), and the duration of the benchmark in seconds (`duration`). The minimum transaction size is 16 bytes. The benchmarking script will deploy as many clients as nodes and divide the input rate equally amongst each client. For instance, if you configure the testbed with 4 nodes and an input rate of 1,000 tx/s (as in the example above), the scripts will deploy 4 clients each submitting transactions to one node at a rate of 250 tx/s.
 
 The nodes parameters contain the configuration of the consensus and the mempool:
 ```python
