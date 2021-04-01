@@ -122,6 +122,7 @@ bench_params = {
     'nodes': [10, 20, 30],
     'rate': [20_000, 30_000, 40_000],
     'tx_size': 512,
+    'faults': 0,
     'duration': 300,
     'runs': 2,
 }
@@ -139,4 +140,12 @@ Once you have enough results, you can aggregate and plot them:
 ```
 $ fab plot
 ```
-This command creates a latency graph, a throughput graph, and a robustness graph in a folder called `plots` (which is automatically created if it doesn't already exists). The next section provides insights on how to interpret those graphs.
+This command creates a latency graph, a throughput graph, and a robustness graph in a folder called `plots` (which is automatically created if it doesn't already exists). The next section provides insights on how to interpret those graphs. You can adjust the plot parameters to filter which curves to add to the plot:
+```python
+plot_params = {
+    'nodes': [10, 20],
+    'tx_size': 512,
+    'faults': [0],
+    'max_latency': [2_000, 5_000]
+}
+```
