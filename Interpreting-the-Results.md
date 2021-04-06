@@ -56,7 +56,7 @@ node_params = {
 Once you have enough results, you can aggregate and plot them. Running `fab plot` aggregates the results of multiple runs of `fab remote` and produces 3 graphs, called 'latency', 'tps', and 'robustness'. The two key metrics we want to measure are throughput (how much load can the system handle) and latency (how fast a transaction is completed). The folder [results](https://github.com/asonnino/hotstuff/tree/main/.assets/results) contains the raw data used to generate the plots below, feel free to used them as baseline for your future systems.
 
 ### Latency plot
-The first graph ('latency') plots the latency versus the throughput. It shows that the latency is low until a fairly neat threshold after which it drastically increases. Determining this threshold is crucial to understand the limits of the system. For instance, the graph shows that a 20-nodes deployments can easily process up to 60,000 tx/s without impacting latency.
+The first graph ('latency') plots the latency versus the throughput. It shows that the latency is low until a fairly neat threshold after which it drastically increases. Determining this threshold is crucial to understand the limits of the system. For instance, the graph shows that a 20-nodes deployments can easily process up to 60,000 tx/s without impacting latency. 
 
 <p align="center">
   <img src="https://github.com/asonnino/hotstuff/blob/main/.assets/plots/latency.png">
@@ -64,6 +64,8 @@ The first graph ('latency') plots the latency versus the throughput. It shows th
 
 At low contention latency is constant and throughput can vary simply by changing the load. 
 This happens because there is a fixed minimum cost to commit a transaction and at low contention the queue delay is zero, hence 'whatever comes in, comes out directly'. At high contention however, throughput is constant (and sometimes decreases) and latency can vary simply by changing the load. This is because the system is overloaded so adding more load makes the wait queues grow to infinity. Even more counterintuitively the latency will seem to vary based on the length of the experiment. This is an artifact of infinitely growing queues, and it is the reason why we should run our benchmarks for a long time (we configured our `bench_params` to run each benchmark for 5 minute). 
+
+The reason why the latency is slightly higher at low load (i.e., 10,000 tx/s) is because our choice of `nodes_params` works well for high loads but is not optimal for low loads (the block size is probably too large).
 
 ### Throughput plot
 One final challenge is comparing apples-to-apples between different deployments of the system. The challenge here is again that latency and throughput are interdependent, as a result a throughput/number of nodes chart could be tricky to produce fairly. The way to do it is to define a maximum latency and measure the throughput at this point instead of simply pushing every system to its peak throughput (where latency is meaningless). 
