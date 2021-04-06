@@ -53,7 +53,7 @@ node_params = {
 ```
 
 ## Reading the plots
-Once you have enough results, you can aggregate and plot them. Running `fab plot` aggregates the results of multiple runs of `fab remote` and produces 3 graphs, called 'latency', 'tps', and 'robustness'. The two key metrics we want to measure are throughput (how much load can the system handle) and latency (how fast a transaction is completed). The folder [results]() contains the raw data used to generate the plots below, feel free to used them as baseline for your future systems.
+Once you have enough results, you can aggregate and plot them. Running `fab plot` aggregates the results of multiple runs of `fab remote` and produces 3 graphs, called 'latency', 'tps', and 'robustness'. The two key metrics we want to measure are throughput (how much load can the system handle) and latency (how fast a transaction is completed). The folder [results](https://github.com/asonnino/hotstuff/tree/main/.assets/results) contains the raw data used to generate the plots below, feel free to used them as baseline for your future systems.
 
 #### Latency plot
 The first graph ('latency') plots the latency versus the throughput. It shows that the latency is low until a fairly neat threshold after which it drastically increases. Determining this threshold is crucial to understand the limits of the system. For instance, the graph shows that a 20-nodes deployments can easily process up to 60,000 tx/s without impacting latency.
