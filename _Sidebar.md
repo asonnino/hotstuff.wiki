@@ -8,4 +8,4 @@
     * [[Install]]
     * [[Local Benchmarks]]
     * [[AWS Benchmarks]]
-    * Interpreting the Results
+    * [[Interpreting the Results]]
