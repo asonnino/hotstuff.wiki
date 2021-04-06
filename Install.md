@@ -19,4 +19,4 @@ HotStuff is written in Rust, but all benchmarking scripts are written in Python 
 $ cd hotstuff/benchmark
 $ pip install -r requirements.txt
 ```
-You also need to [install tmux](https://linuxize.com/post/getting-started-with-tmux/#installing-tmux), which is used to run all nodes and clients in the background. The [next section](https://github.com/asonnino/hotstuff/wiki/Local-Benchmarks) explains how to run a benchmark on your local machine.
+You also need to install Clang (required by rocksdb) and [tmux](https://linuxize.com/post/getting-started-with-tmux/#installing-tmux) (which is used to run all nodes and clients in the background). The [next section](https://github.com/asonnino/hotstuff/wiki/Local-Benchmarks) explains how to run a benchmark on your local machine.
