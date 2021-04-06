@@ -63,7 +63,7 @@ The first graph ('latency') plots the latency versus the throughput. It shows th
 </p>
 
 At low contention latency is constant and throughput can vary simply by changing the load. 
-This happens because there is a fixed minimum cost to commit a transaction and at low contention the queue delay is zero, hence 'whatever comes in, comes out directly'. At high contention however, throughput is constant (and sometimes decreases) and latency can vary simply by changing the load. This is because the system is overloaded so adding more load makes the wait queues grow to infinity. Even more counterintuitively the latency will seem to vary based on the length of the experiment. This is an artifact of infinitely growing queues, and it is the reason why we should run our benchmarks for a long time (we configured our `bench_params` to run each benchmark for 5 minute). 
+This happens because there is a fixed minimum cost to commit a transaction and at low contention the queue delay is zero, hence "whatever comes in, comes out directly". At high contention however, throughput is constant (and sometimes decreases) and latency can vary simply by changing the load. This is because the system is overloaded so adding more load makes the wait queues grow to infinity. Even more counterintuitively the latency will seem to vary based on the length of the experiment. This is an artifact of infinitely growing queues, and it is the reason why we should run our benchmarks for a long time (we configured our `bench_params` to run each benchmark for 5 minute). 
 
 The reason why the latency is slightly higher at low load (i.e., 10,000 tx/s) is because our choice of `nodes_params` works well for high loads but is not optimal for low loads (the block size is probably too large).
 
