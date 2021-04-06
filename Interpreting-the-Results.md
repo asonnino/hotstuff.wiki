@@ -99,5 +99,5 @@ These observations show that building a better mempool will likely improve perfo
 About 2-3x in performance is due to a careful choice of a number of parameters internal to the mempool and consensus (the `node_params`). 
 We observed that the system is particularly sensitive to `min_block_delay`, and `max_payload_size` in both consensus and mempool instantiations.
 
-## Benchmarks with faults
+### Benchmarks with faults
 TODO
