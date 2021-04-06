@@ -11,4 +11,4 @@ This wiki documents the codebase, explains its architecture and provides a step-
     * [[Install]]
     * [[Local Benchmarks]]
     * [[AWS Benchmarks]]
-    * Interpreting the Results
+    * [[Interpreting the Results]]
