@@ -77,7 +77,7 @@ The second graph ('tps') plots the maximum achievable throughput under a maximum
 </p>
 
 #### Robustness plot
-The last graph ('rabustness') plots the throughput versus the input rate (and provides no information on latency). This graph is a bit redundant given the other two but clearly shows the threshold where the system saturates and the throughput decreases. This threshold is crucial to determine how to configure a rate-limiter to block excess transactions from entering the system. For instance, we can see that a 30-nodes deployment can process about 45,000 tx/s before saturating, we should thus ensure that no more than 45,000 tx/s enter the mempool or the system may become unstable.
+The last graph ('robustness') plots the throughput versus the input rate (and provides no information on latency). This graph is a bit redundant given the other two but clearly shows the threshold where the system saturates and the throughput decreases. This threshold is crucial to determine how to configure a rate-limiter to block excess transactions from entering the system. For instance, we can see that a 30-nodes deployment can process about 45,000 tx/s before saturating, we should thus ensure that no more than 45,000 tx/s enter the mempool or the system may become unstable.
 
 <p align="center">
   <img src="https://github.com/asonnino/hotstuff/blob/main/.assets/plots/robustness.png">
