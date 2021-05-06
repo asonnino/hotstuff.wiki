@@ -85,7 +85,7 @@ The AWS instances are orchestrated with [Fabric](http://www.fabfile.org) from th
 $ cd hotstuff/benchmark
 $ fab --list
 ```
-The command `fab create` boots AWS instances; open [fabfile.py](https://github.com/asonnino/hotstuff/blob/main/benchmark/fabfile.py) and locate the `create` task:
+The command `fab create` creates new AWS instances; open [fabfile.py](https://github.com/asonnino/hotstuff/blob/main/benchmark/fabfile.py) and locate the `create` task:
 ```python
 @task
 def create(ctx, nodes=2):
@@ -99,7 +99,7 @@ Creating 10 instances |███████████████████
 Waiting for all instances to boot...
 Successfully created 10 new instances
 ```
-You can then clone the repo and install rust with `fab install`:
+You can then clone the repo and install rust on the remote instances with `fab install`:
 ```
 $ fab install
 
@@ -110,7 +110,7 @@ This may take a long time as the command will first update all instances.
 The commands `fab stop` and `fab start` respectively stop and start the testbed without destroying it (it is good practice to stop the testbed when not in use as AWS can be quite expensive); and `fab destroy` terminates all instances and destroys the testbed. Note that, depending on the instance types, AWS instances may take up to several minutes to fully start or stop. The command `fab info` displays a nice summary of all available machines and information to manually connect to them (for debug).
 
 ### Step 5. Run a benchmark
-After setting up the testbed, running a benchmark on AWS is similar to running it locally. Locate the task `remote` in [fabfile.py](https://github.com/asonnino/hotstuff/blob/main/benchmark/fabfile.py):
+After setting up the testbed, running a benchmark on AWS is similar to running it locally (see [Run Local Benchmarks](https://github.com/asonnino/hotstuff/wiki/Local-Benchmarks)). Locate the task `remote` in [fabfile.py](https://github.com/asonnino/hotstuff/blob/main/benchmark/fabfile.py):
 ```python
 @task
 def remote(ctx):
@@ -127,7 +127,7 @@ bench_params = {
     'runs': 2,
 }
 ```
-Similarly to local benchmarks, the benchmarking will deploy as many clients as nodes and divide the input rate equally amongst each client. Each client shares an AWS instance with a node, and only submit transactions to the node with whom they share the machine.
+Similarly to local benchmarks, the scripts will deploy as many clients as nodes and divide the input rate equally amongst each client. Each client shares an AWS instance with a node, and only submit transactions to the node with whom they share the machine.
 
 Once you specified both `bench_params` and `node_params` as desired, run:
 ```
