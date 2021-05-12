@@ -103,6 +103,6 @@ We observed that the system is particularly sensitive to `min_block_delay`, and 
 The python scripts also provide facilities to run benchmarks with a number of dead nodes; dead nodes are included in the committee but never booted. The default leader election strategy is a simple Round-Robin. The figures below are generated with the same `node_params` as before but by setting the consensus timeout delay to 5 seconds (instead of 30 seconds). We observer a severe degradation in performance even with a single fault: the throughput drops from 80,000 tx/s (0 faults) to 20,000 tx/s (1 fault) and to 3,000 tx/s (3 faults), and latency increases from 4 seconds to 13 seconds.
 
 <p align="center">
-  <img width=480 src="https://github.com/asonnino/hotstuff/blob/main/data/2-chain/plots/faults-latency.png">
-  <img width=480 src="https://github.com/asonnino/hotstuff/blob/main/data/2-chain/plots/faults-robustness.png">
+  <img width=400 src="https://github.com/asonnino/hotstuff/blob/main/data/2-chain/plots/faults-latency.png">
+  <img width=400 src="https://github.com/asonnino/hotstuff/blob/main/data/2-chain/plots/faults-robustness.png">
 </p>
