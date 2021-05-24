@@ -38,7 +38,7 @@ bench_params = {
 ```python
 node_params = {
     'consensus': {
-        'timeout_delay': 30_000,      # ms
+        'timeout_delay': 5_000,       # ms
         'sync_retry_delay': 100_000,  # ms
         'max_payload_size': 1_000,    # bytes
         'min_block_delay': 100        # ms
@@ -51,12 +51,13 @@ node_params = {
     }
 }
 ```
+We increase the consensus timeout delay (timeout_delay) to 10 seconds when benchmarking the testbed with 50 nodes.
 
 ### Reading the plots
 Once you have enough results, you can aggregate and plot them. Running `fab plot` aggregates the results of multiple runs of `fab remote` and produces 3 graphs, called 'latency', 'tps', and 'robustness'. The two key metrics we want to measure are throughput (how much load can the system handle) and latency (how fast a transaction is completed). The folder [data](https://github.com/asonnino/hotstuff/tree/main/data) contains the raw data used to generate the plots below, feel free to used them as baseline for your future systems.
 
 #### Latency plot
-The first graph ('latency') plots the latency versus the throughput. It shows that the latency is low until a fairly neat threshold after which it drastically increases. Determining this threshold is crucial to understand the limits of the system. For instance, the graph shows that a 20-nodes deployments can easily process up to 50,000 tx/s without impacting latency. 
+The first graph ('latency') plots the latency versus the throughput. It shows that the latency is low until a fairly neat threshold after which it drastically increases. Determining this threshold is crucial to understand the limits of the system. For instance, the graph shows that a 10-nodes deployments can easily process up to 70,000 tx/s without impacting latency. 
 
 <p align="center">
   <img src="https://github.com/asonnino/hotstuff/blob/main/data/2-chain/plots/latency.png">
@@ -70,14 +71,14 @@ If you run similar measurements at low load (i.e., 10,000 tx/s), latency could b
 #### Throughput plot
 One final challenge is comparing apples-to-apples between different deployments of the system. The challenge here is again that latency and throughput are interdependent, as a result a throughput/number of nodes chart could be tricky to produce fairly. The way to do it is to define a maximum latency and measure the throughput at this point instead of simply pushing every system to its peak throughput (where latency is meaningless). 
 
-The second graph ('tps') plots the maximum achievable throughput under a maximum latency for different numbers of nodes. This graph shows that  we can process up to 50,000 tx/s with 20 nodes with less than 2 second latency in a geo-replicated environment.
+The second graph ('tps') plots the maximum achievable throughput under a maximum latency for different numbers of nodes. This graph shows that  we can process up to 50,000 tx/s with 20 nodes with less than 2.5 second latency in a geo-replicated environment.
 
 <p align="center">
   <img src="https://github.com/asonnino/hotstuff/blob/main/data/2-chain/plots/tps.png">
 </p>
 
 #### Robustness plot
-The last graph ('robustness') plots the throughput versus the input rate (and provides no information on latency). This graph is a bit redundant given the other two but clearly shows the threshold where the system saturates and the throughput decreases. This threshold is crucial to determine how to configure a rate-limiter to block excess transactions from entering the system. For instance, we can see that a 40-nodes deployment can process about 30,000 tx/s before saturating, we should thus ensure that no more than 30,000 tx/s enter the mempool or the system may become unstable.
+The last graph ('robustness') plots the throughput versus the input rate (and provides no information on latency). This graph is a bit redundant given the other two but clearly shows the threshold where the system saturates and the throughput decreases. This threshold is crucial to determine how to configure a rate-limiter to block excess transactions from entering the system. For instance, we can see that a 20-nodes deployment can process about 70,000 tx/s before saturating, we should thus ensure that no more than 70,000 tx/s enter the mempool or the system may become unstable.
 
 <p align="center">
   <img src="https://github.com/asonnino/hotstuff/blob/main/data/2-chain/plots/robustness.png">
@@ -100,7 +101,7 @@ About 2-3x in performance is due to a careful choice of a number of parameters i
 We observed that the system is particularly sensitive to `min_block_delay`, and `max_payload_size` in both consensus and mempool instantiations.
 
 ### Benchmarks with faults
-The python scripts also provide facilities to run benchmarks with a number of dead nodes; dead nodes are included in the committee but never booted. The default leader election strategy is a simple Round-Robin. The figures below are generated with the same `node_params` as before but by setting the consensus timeout delay to 5 seconds (instead of 30 seconds). We observer a severe degradation in performance even with a single fault: the throughput drops from 80,000 tx/s (0 faults) to 20,000 tx/s (1 fault) and to 3,000 tx/s (3 faults), and latency increases from 4 seconds to 13 seconds.
+The python scripts also provide facilities to run benchmarks with a number of dead nodes; dead nodes are included in the committee but never booted. The default leader election strategy is a simple Round-Robin. We observer a severe degradation in performance even with a single fault: the throughput drops from 50,000 tx/s (0 faults) to less than 30,000 tx/s (1 fault) and to 5,000 tx/s (3 faults), and latency increases from 2 seconds to 8 seconds.
 
 <p align="center">
   <img width=400 src="https://github.com/asonnino/hotstuff/blob/main/data/2-chain/plots/faults-latency.png">
