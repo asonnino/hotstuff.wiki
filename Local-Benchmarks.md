@@ -40,6 +40,7 @@ They are defined as follows:
 * `sync_retry_delay` (consensus and mempool): Nodes re-broadcast sync requests when this timeout (in milliseconds) is reached.
 * `gc_depth` (mempool): Depth of the garbage collector ensuring the mempool does not run out of memory during network asynchrony.
 * `sync_retry_nodes` (mempool): Number of nodes to pick at random upon trying to sync missing batches.
+* `batch_size` (mempool): The maximum size (in bytes) of a batch.
 * `max_batch_delay` (mempool): Maximum delay between batch creation (in milliseconds).
 
 ### Run the benchmark
