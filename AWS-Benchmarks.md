@@ -20,6 +20,7 @@ $ ssh-keygen -f ~/.ssh/aws
 The file [settings.json](https://github.com/asonnino/hotstuff/blob/main/benchmark/settings.json) (located in [hotstuff/benchmarks](https://github.com/asonnino/hotstuff/tree/main/benchmark)) contains all the configuration parameters of the testbed to deploy. Its content looks as follows:
 ```json
 {
+    "testbed": "hotstuff",
     "key": {
         "name": "aws",
         "path": "/absolute/key/path"
@@ -40,6 +41,8 @@ The file [settings.json](https://github.com/asonnino/hotstuff/blob/main/benchmar
     }
 }
 ```
+The testbed name (`testbed`) is used to tag the name of the AWS instance for easy reference.
+
 The first block (`key`) contains information regarding your SSH key:
 ```json
 "key": {
@@ -119,10 +122,10 @@ def remote(ctx):
 The benchmark parameters are similar to [local benchmarks](https://github.com/asonnino/hotstuff/wiki/Local-Benchmarks) but allow to specify the number of nodes and the input rate as arrays to automate multiple benchmarks with a single command; the parameter `runs` specifies the number of times to repeat each benchmark (to later compute the average and stdev of the results):
 ```python
 bench_params = {
+    'faults': 0,
     'nodes': [10, 20, 30],
     'rate': [20_000, 30_000, 40_000],
     'tx_size': 512,
-    'faults': 0,
     'duration': 300,
     'runs': 2,
 }
@@ -143,9 +146,9 @@ $ fab plot
 This command creates a latency graph, a throughput graph, and a robustness graph in a folder called `plots` (which is automatically created if it doesn't already exists). The [next section](https://github.com/asonnino/hotstuff/wiki/Interpreting-the-Results) provides insights on how to interpret those graphs. You can adjust the plot parameters to filter which curves to add to the plot:
 ```python
 plot_params = {
+    'faults': [0],
     'nodes': [10, 20],
     'tx_size': 512,
-    'faults': [0],
     'max_latency': [2_000, 5_000]
 }
 ```
