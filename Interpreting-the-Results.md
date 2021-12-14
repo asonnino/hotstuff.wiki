@@ -59,7 +59,7 @@ Once you have enough results, you can aggregate and plot them. Running `fab plot
 The first graph ('latency') plots the latency versus the throughput. It shows that the latency is low until a fairly neat threshold after which it drastically increases. Determining this threshold is crucial to understand the limits of the system. For instance, the graph shows that a 10-nodes deployments can easily process up to 90,000 tx/s without impacting latency. 
 
 <p align="center">
-  <img src="https://github.com/asonnino/hotstuff/blob/main/data/2-chain/plots/latency.png">
+  <img src="https://github.com/asonnino/hotstuff/blob/main/benchmark/data/2-chain/plots/latency.png">
 </p>
 
 At low contention latency is constant and throughput can vary simply by changing the load. 
@@ -71,14 +71,14 @@ One final challenge is comparing apples-to-apples between different deployments 
 The second graph ('tps') plots the maximum achievable throughput under a maximum latency for different numbers of nodes. This graph shows that  we can process over 100,000 tx/s with 20 nodes with less than 2.5 second latency in a geo-replicated environment.
 
 <p align="center">
-  <img src="https://github.com/asonnino/hotstuff/blob/main/data/2-chain/plots/tps.png">
+  <img src="https://github.com/asonnino/hotstuff/blob/main/benchmark/data/2-chain/plots/tps.png">
 </p>
 
 #### Robustness plot
 The last graph ('robustness') plots the throughput versus the input rate (and provides no information on latency). This graph is a bit redundant given the other two but clearly shows the threshold where the system saturates and the throughput decreases. This threshold is crucial to determine how to configure a rate-limiter to block excess transactions from entering the system. For instance, we can see that a 50-nodes deployment can process about 90,000 tx/s before saturating, we should thus ensure that no more than 90,000 tx/s enter the mempool or the system may become unstable.
 
 <p align="center">
-  <img src="https://github.com/asonnino/hotstuff/blob/main/data/2-chain/plots/robustness.png">
+  <img src="https://github.com/asonnino/hotstuff/blob/main/benchmark/data/2-chain/plots/robustness.png">
 </p>
 
 ### Observations
@@ -101,6 +101,6 @@ We observed that the system is particularly sensitive to `batch_size`.
 The python scripts also provide facilities to run benchmarks with a number of dead nodes; dead nodes are included in the committee but never booted. The default leader election strategy is a simple Round-Robin. We observer a severe degradation in performance even with a single fault: the throughput drops from 90,000 tx/s (0 faults) to less than 80,000 tx/s (1 fault) and to 7,000 tx/s (3 faults), and latency increases from 2 seconds to 15 seconds.
 
 <p align="center">
-  <img width=400 src="https://github.com/asonnino/hotstuff/blob/main/data/2-chain/plots/faults-latency.png">
-  <img width=400 src="https://github.com/asonnino/hotstuff/blob/main/data/2-chain/plots/faults-robustness.png">
+  <img width=400 src="https://github.com/asonnino/hotstuff/blob/main/benchmark/data/2-chain/plots/faults-latency.png">
+  <img width=400 src="https://github.com/asonnino/hotstuff/blob/main/benchmark/data/2-chain/plots/faults-robustness.png">
 </p>
